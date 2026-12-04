@@ -35,10 +35,10 @@ spotbugs {
 
 dependencies {
     // ditto-java artifact includes the Java API for Ditto
-    implementation("com.ditto:ditto-java:5.2.0")
+    implementation("com.ditto:ditto-java:5.3.0-experimental-musl.1")
 
     // This will include binaries for all the supported platforms and architectures
-    implementation("com.ditto:ditto-binaries:5.2.0")
+    implementation("com.ditto:ditto-binaries:5.3.0-experimental-musl.1")
 
     compileOnly("org.jetbrains:annotations:23.0.0")
 
