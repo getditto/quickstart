@@ -34,6 +34,7 @@
 		<ditto.database.id></ditto.database.id>
 		<ditto.server.url></ditto.server.url>
 		<ditto.development.token></ditto.development.token>
+		<ditto.offline.license.token></ditto.offline.license.token>
 	</properties>
 	<dependencies>
 <!--    ditto-java artifact includes the Java API for Ditto-->
