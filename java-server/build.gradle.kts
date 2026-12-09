@@ -1,7 +1,6 @@
 plugins {
     id("java")
     id("org.springframework.boot") version "3.4.3"
-    id("io.spring.dependency-management") version "1.1.7"
     id("pmd")
     id("com.github.spotbugs") version "6.0.7"
 
@@ -34,6 +33,8 @@ spotbugs {
 }
 
 dependencies {
+    implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+
     // ditto-java artifact includes the Java API for Ditto
     implementation("com.ditto:ditto-java:5.2.0")
 
