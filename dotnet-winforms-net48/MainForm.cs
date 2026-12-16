@@ -240,11 +240,27 @@ namespace Taskapp.WinForms.Net48
             if (AppServices.Instance.DittoManager.IsSyncActive)
             {
                 statusLabel.Text = "Status: Syncing";
+                syncToggleButton.Text = "Stop Sync";
             }
             else
             {
                 statusLabel.Text = "Status: Ready";
+                syncToggleButton.Text = "Start Sync";
             }
+        }
+
+        private void syncToggleButton_Click(object sender, EventArgs e)
+        {
+            var dittoManager = AppServices.Instance.DittoManager;
+            if (dittoManager.IsSyncActive)
+            {
+                dittoManager.StopSync();
+            }
+            else
+            {
+                dittoManager.StartSync();
+            }
+            UpdateSyncStatus();
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)

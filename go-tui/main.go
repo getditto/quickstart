@@ -24,7 +24,8 @@ const (
 )
 
 type App struct {
-	repo *TasksRepository
+	repo    *TasksRepository
+	manager *DittoManager
 
 	tasks       []Task
 	tasksChan   <-chan []Task
@@ -100,7 +101,7 @@ func main() {
 	repo := NewTasksRepository(manager)
 
 	// Create app
-	app := NewApp(repo)
+	app := NewApp(repo, manager)
 
 	// Subscribe so Ditto syncs the tasks collection from other peers
 	if err := repo.RegisterSubscription(); err != nil {
@@ -119,10 +120,11 @@ func main() {
 	app.Run()
 }
 
-func NewApp(repo *TasksRepository) *App {
+func NewApp(repo *TasksRepository, manager *DittoManager) *App {
 	ctx, cancel := context.WithCancel(context.Background())
 	app := &App{
 		repo:        repo,
+		manager:     manager,
 		tasks:       []Task{},
 		selectedIdx: 0,
 		inputMode:   NormalMode,
@@ -145,7 +147,6 @@ func NewApp(repo *TasksRepository) *App {
 	app.inputBox.BorderStyle = ui.NewStyle(ui.ColorMagenta)
 
 	app.statusBar = BorderlessParagraph()
-	app.statusBar.Text = "[c](fg:yellow): create  [e](fg:yellow): edit  [d](fg:yellow): delete  [q](fg:yellow): quit  [s](fg:yellow): toggle sync"
 
 	app.errorBar = BorderlessParagraph()
 	app.errorBar.TextStyle = ui.NewStyle(ui.ColorRed)
@@ -238,8 +239,7 @@ func (a *App) handleNormalMode(e ui.Event) {
 		}
 
 	case "s":
-		// Toggle sync (placeholder for now - could implement sync toggle)
-		a.setError("Sync toggle not yet implemented")
+		a.toggleSync()
 		a.render()
 	}
 }
@@ -300,6 +300,7 @@ func (a *App) render() {
 	a.statusBar.SetRect(0, termHeight-1, termWidth, termHeight)
 
 	// Render main widgets
+	a.statusBar.Text = a.syncStatusText()
 	ui.Render(a.taskTable, a.statusBar)
 
 	// Render input box if in input mode
@@ -391,6 +392,27 @@ func (a *App) deleteTask(id string) {
 	if err := a.repo.DeleteTask(id); err != nil {
 		a.setError(err.Error())
 	}
+}
+
+// toggleSync flips replication on or off. The subscription and observer stay
+// registered — stopping sync just pauses replication with other peers.
+func (a *App) toggleSync() {
+	if a.manager.IsSyncActive() {
+		a.manager.StopSync()
+		return
+	}
+	if err := a.manager.StartSync(); err != nil {
+		a.errorMsg.value = err.Error()
+	}
+}
+
+// syncStatusText builds the status bar text, reflecting the current sync state.
+func (a *App) syncStatusText() string {
+	sync := "on"
+	if !a.manager.IsSyncActive() {
+		sync = "off"
+	}
+	return fmt.Sprintf("[c](fg:yellow): create  [e](fg:yellow): edit  [d](fg:yellow): delete  [q](fg:yellow): quit  [s](fg:yellow): toggle sync (%s)", sync)
 }
 
 // Set the UI error message. May be called by any goroutine.

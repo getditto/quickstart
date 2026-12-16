@@ -36,6 +36,7 @@
             this.addTaskButton = new System.Windows.Forms.Button();
             this.editTaskButton = new System.Windows.Forms.Button();
             this.deleteTaskButton = new System.Windows.Forms.Button();
+            this.syncToggleButton = new System.Windows.Forms.Button();
             this.statusLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             //
@@ -118,6 +119,17 @@
             this.deleteTaskButton.UseVisualStyleBackColor = true;
             this.deleteTaskButton.Click += new System.EventHandler(this.deleteTaskButton_Click);
             //
+            // syncToggleButton
+            //
+            this.syncToggleButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.syncToggleButton.Location = new System.Drawing.Point(558, 405);
+            this.syncToggleButton.Name = "syncToggleButton";
+            this.syncToggleButton.Size = new System.Drawing.Size(100, 23);
+            this.syncToggleButton.TabIndex = 6;
+            this.syncToggleButton.Text = "Stop Sync";
+            this.syncToggleButton.UseVisualStyleBackColor = true;
+            this.syncToggleButton.Click += new System.EventHandler(this.syncToggleButton_Click);
+            //
             // statusLabel
             //
             this.statusLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
@@ -134,6 +146,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 441);
             this.Controls.Add(this.statusLabel);
+            this.Controls.Add(this.syncToggleButton);
             this.Controls.Add(this.deleteTaskButton);
             this.Controls.Add(this.editTaskButton);
             this.Controls.Add(this.addTaskButton);
@@ -158,6 +171,7 @@
         private System.Windows.Forms.Button addTaskButton;
         private System.Windows.Forms.Button editTaskButton;
         private System.Windows.Forms.Button deleteTaskButton;
+        private System.Windows.Forms.Button syncToggleButton;
         private System.Windows.Forms.Label statusLabel;
     }
 }

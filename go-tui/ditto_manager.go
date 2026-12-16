@@ -12,8 +12,10 @@ import (
 // instance: opening it, wiring up development authentication, and starting
 // sync. It knows nothing about tasks.
 //
-// It vends a configured, already-running Ditto instance (sync is started in
-// NewDittoManager) that the rest of the app uses directly via Ditto().
+// It is the single owner of the Ditto instance (sync is started in
+// NewDittoManager) and vends it via Ditto(). The repository and the UI both
+// depend on the manager rather than holding the instance themselves, and they
+// call Ditto's real API directly through it.
 type DittoManager struct {
 	ditto   *ditto.Ditto
 	tempDir string
@@ -73,9 +75,26 @@ func NewDittoManager(databaseId, token, serverURL string) (*DittoManager, error)
 }
 
 // Ditto exposes the running Ditto instance so callers can use the real Ditto
-// API directly.
+// API directly. It is the only way to reach the instance: callers depend on
+// the manager, not on the instance itself.
 func (m *DittoManager) Ditto() *ditto.Ditto {
 	return m.ditto
+}
+
+// IsSyncActive reports whether replication with other peers is currently running.
+func (m *DittoManager) IsSyncActive() bool {
+	return m.ditto.Sync().IsActive()
+}
+
+// StartSync resumes replication with other peers.
+func (m *DittoManager) StartSync() error {
+	return m.ditto.Sync().Start()
+}
+
+// StopSync pauses replication with other peers. The local store and the
+// registered subscription are unaffected.
+func (m *DittoManager) StopSync() {
+	m.ditto.Sync().Stop()
 }
 
 // Close shuts down the Ditto instance and removes the persistence directory.
