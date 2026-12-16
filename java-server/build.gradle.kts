@@ -1,7 +1,6 @@
 plugins {
     id("java")
     id("org.springframework.boot") version "3.4.3"
-    id("io.spring.dependency-management") version "1.1.7"
     id("pmd")
     id("com.github.spotbugs") version "6.0.7"
 
@@ -11,9 +10,13 @@ plugins {
 group = "com.ditto.example.spring"
 version = "0.0.1-SNAPSHOT"
 
+val javaToolchainVersion = providers.gradleProperty("javaToolchainVersion")
+    .getOrElse("21")
+    .toInt()
+
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(javaToolchainVersion)
     }
 }
 
@@ -30,32 +33,34 @@ spotbugs {
 }
 
 dependencies {
+    implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+
     // ditto-java artifact includes the Java API for Ditto
-    implementation("com.ditto:ditto-java:5.2.0")
+    implementation("com.ditto:ditto-java:5.3.0")
 
     // This will include binaries for all the supported platforms and architectures
-    implementation("com.ditto:ditto-binaries:5.2.0")
+    implementation("com.ditto:ditto-binaries:5.3.0")
 
     compileOnly("org.jetbrains:annotations:23.0.0")
 
     // To reduce your module artifact's size, consider including just the necessary platforms and architectures
     /*
         // macOS Apple Silicon
-        implementation("com.ditto:ditto-binaries:5.2.0") {
+        implementation("com.ditto:ditto-binaries:5.3.0") {
             capabilities {
                 requireCapability("com.ditto:ditto-binaries-macos-arm64")
             }
         }
 
         // Windows x86_64
-        implementation("com.ditto:ditto-binaries:5.2.0") {
+        implementation("com.ditto:ditto-binaries:5.3.0") {
             capabilities {
                 requireCapability("com.ditto:ditto-binaries-windows-x64")
             }
         }
 
         // Linux x86_64
-        implementation("com.ditto:ditto-binaries:5.2.0") {
+        implementation("com.ditto:ditto-binaries:5.3.0") {
             capabilities {
                 requireCapability("com.ditto:ditto-binaries-linux-x64")
             }

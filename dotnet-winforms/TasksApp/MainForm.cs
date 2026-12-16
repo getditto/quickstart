@@ -19,7 +19,6 @@ namespace DittoTasksApp
         {
             _dittoManager = dittoManager;
             _tasksRepository = tasksRepository;
-            _dittoManager.StartSync();
 
             InitializeComponent();
             SetFormValues();

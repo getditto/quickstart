@@ -7,7 +7,7 @@ import { TasksRepository } from './tasks-repository';
 import { IPC } from '../types';
 import type { Task } from '../types';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const appDirname = dirname(fileURLToPath(import.meta.url));
 
 const manager = new DittoManager();
 let repository: TasksRepository | null = null;
@@ -31,7 +31,7 @@ function createWindow(): BrowserWindow {
     title: 'Ditto Tasks',
     backgroundColor: '#f3f4f6',
     webPreferences: {
-      preload: resolve(__dirname, '../preload/index.cjs'),
+      preload: resolve(appDirname, '../preload/index.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -40,7 +40,7 @@ function createWindow(): BrowserWindow {
   if (process.env.ELECTRON_RENDERER_URL) {
     win.loadURL(process.env.ELECTRON_RENDERER_URL);
   } else {
-    win.loadFile(resolve(__dirname, '../renderer/index.html'));
+    win.loadFile(resolve(appDirname, '../renderer/index.html'));
   }
 
   return win;

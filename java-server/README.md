@@ -29,6 +29,17 @@ set +a
 The Maven build embeds the three Ditto values in its generated configuration
 class. If the environment variables are unset, empty values allow compilation.
 
+When you bump the Ditto SDK version, check the published Ditto runtime metadata
+for its Kotlin, Kotlin serialization, and Kotlin coroutines dependency versions,
+then update the matching `kotlin.version`, `kotlin-serialization.version`, and
+`kotlin-coroutines.version` properties in `java-spring-maven/pom.xml`. For example,
+inspect the resolved versions with `dependency:tree` and run the Maven tests:
+
+```sh
+./java-spring-maven/mvnw -f java-spring-maven/pom.xml dependency:tree -Dincludes=org.jetbrains.kotlin,org.jetbrains.kotlinx
+./java-spring-maven/mvnw -f java-spring-maven/pom.xml -Dtest=PresenceDeserializationTest test
+```
+
 ## Additional Resources
 
 - [Java Roadmap and Support Policy](https://docs.ditto.live/sdk/latest/install-guides/java/roadmap)

@@ -1,8 +1,6 @@
 PODS:
-  - ditto_live (5.2.0):
-    - DittoFlutter (= 5.2.0)
+  - ditto_live (5.3.0):
     - FlutterMacOS
-  - DittoFlutter (5.2.0)
   - FlutterMacOS (1.0.0)
   - path_provider_foundation (0.0.1):
     - Flutter
@@ -13,10 +11,6 @@ DEPENDENCIES:
   - FlutterMacOS (from `Flutter/ephemeral`)
   - path_provider_foundation (from `Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin`)
 
-SPEC REPOS:
-  trunk:
-    - DittoFlutter
-
 EXTERNAL SOURCES:
   ditto_live:
     :path: Flutter/ephemeral/.symlinks/plugins/ditto_live/macos
@@ -26,8 +20,7 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin
 
 SPEC CHECKSUMS:
-  ditto_live: 3269aecea88b75c61f99a6f6c5b746b9f947e7d3
-  DittoFlutter: 2371cb48b3f4ff64d74ace46d2a5ca5b623c8c84
+  ditto_live: 2b6c155ac64766813f01ca9ac8d1a84482d96938
   FlutterMacOS: 8f6f14fa908a6fb3fba0cd85dbd81ec4b251fb24
   path_provider_foundation: 2b6b4c569c0fb62ec74538f866245ac84301af46
 
